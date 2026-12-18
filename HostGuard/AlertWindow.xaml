@@ -1,0 +1,36 @@
+<Window x:Class="HostGuard.AlertWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HostGuard - CRITICAL THREAT" Width="640" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" Topmost="True" ResizeMode="NoResize"
+        Background="#1A0B0D" FontFamily="Segoe UI" ShowInTaskbar="True">
+    <Border BorderBrush="#EF4444" BorderThickness="3">
+        <StackPanel Margin="24">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="⚠" FontSize="40" Foreground="#EF4444" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="CRITICAL SECURITY ALERT" Foreground="#EF4444" FontWeight="Bold" FontSize="14"/>
+                    <TextBlock x:Name="TitleText" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="520"/>
+                </StackPanel>
+            </StackPanel>
+            <Border Background="#22101318" CornerRadius="6" Padding="12" MaxHeight="280">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <TextBox x:Name="BodyText" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Foreground="#E6E8EE" FontFamily="Consolas" FontSize="12.5"/>
+                </ScrollViewer>
+            </Border>
+            <TextBlock x:Name="ResultText" Foreground="#22C55E" TextWrapping="Wrap" Margin="0,10,0,0"/>
+            <TextBlock Text="If you did not start this yourself, stop it now:" Foreground="#8B91A3" Margin="0,12,0,8"/>
+            <WrapPanel>
+                <Button x:Name="KillBtn" Content="Kill process" Style="{StaticResource Danger}" Click="Kill_Click"/>
+                <Button x:Name="BlockBtn" Content="Block internet" Style="{StaticResource Danger}" Click="Block_Click"/>
+                <Button x:Name="QuarBtn" Content="Quarantine file" Style="{StaticResource Danger}" Click="Quarantine_Click"/>
+                <Button Content="Kill + Block + Quarantine" Style="{StaticResource Danger}" Click="All_Click"/>
+            </WrapPanel>
+            <WrapPanel Margin="0,4,0,0">
+                <Button Content="I trust this" Click="Trust_Click"/>
+                <Button Content="Details" Click="Details_Click"/>
+                <Button Content="Dismiss" Click="Dismiss_Click"/>
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+</Window>

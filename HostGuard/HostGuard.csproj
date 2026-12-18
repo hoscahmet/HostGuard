@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>HostGuard</AssemblyName>
+    <RootNamespace>HostGuard</RootNamespace>
+    <Version>3.0.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- The rules contain malware indicator strings (e.g. tool names). They are embedded GZip-compressed,
+       so the binary itself doesn't contain them in plain text and does not look like malware to antivirus heuristics. -->
+  <Target Name="PackYaraRules" BeforeTargets="BeforeBuild" Inputs="Core\Yara\default_rules.yar" Outputs="obj\hostguard_rules.bin">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;$i=[IO.File]::ReadAllBytes('Core\Yara\default_rules.yar'); $o=New-Object IO.MemoryStream; $g=New-Object IO.Compression.GZipStream($o,[IO.Compression.CompressionMode]::Compress); $g.Write($i,0,$i.Length); $g.Close(); [IO.File]::WriteAllBytes('obj\hostguard_rules.bin',$o.ToArray())&quot;" />
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="obj\hostguard_rules.bin" LogicalName="HostGuard.Core.Yara.default_rules.gz" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="4.0.2" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="11.0.1" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
+  </ItemGroup>
+
+</Project>
